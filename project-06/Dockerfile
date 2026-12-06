@@ -1,24 +1,27 @@
 FROM python:3.12-slim
 
+ARG UID=1001
+ARG GID=1001
+
+RUN addgroup --gid ${GID} --system appgroup && \
+  adduser --uid ${UID} --gid ${GID} --system --no-create-home appuser  
+
 WORKDIR /app
 
-RUN addgroup --gid 1001 --system appgroup && \
-  adduser --uid 1001 --gid 1001 --system --no-create-home appuser  
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
 
 COPY requirements.txt .
 
-RUN python -m pip install --upgrade pip && \
-  pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
-COPY . .
-
-RUN chown -R appuser:appgroup /app
+COPY --chown=${UID}:${GID} . .
 
 USER appuser
 
-HEALTHCHECK --interval=20s --timeout=5s --start-period=10s --retries=3 \
-  CMD curl -f http://localhost:8080/health || exit 1
-
 EXPOSE 8080
+
+HEALTHCHECK --interval=20s --timeout=5s --start-period=10s --retries=3 \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8080/health', timeout=3)" || exit 1
 
 CMD ["gunicorn", "--bind", "0.0.0.0:8080", "app.main:app"]
