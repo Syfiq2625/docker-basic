@@ -85,7 +85,7 @@ jobs:
     timeout-minutes: 10
     
     env:
-      IMAGE_NAME: project-06:dev
+      IMAGE_NAME: project-06
       IMAGE_TAG: ${{ github.sha }}
     
     steps:
