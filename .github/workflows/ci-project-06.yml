@@ -104,7 +104,6 @@ jobs:
            --load \
            --cache-from type=gha,scope=project-06 \
            --cache-to type=gha,mode=max,scope=project-06 \
-           --name project06-app \
            -t "$IMAGE_NAME:$IMAGE_TAG" \
            .
 
