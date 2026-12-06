@@ -3,6 +3,7 @@
 Setiap nilai dibaca dari environment variable. Khusus secret, ada pola `_FILE`:
 kalau NAMA_FILE di-set, isi file itu yang dipakai (cocok dengan Docker secrets).
 """
+
 import os
 
 
