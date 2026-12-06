@@ -69,7 +69,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           cache: 'pip'
-          cache: project-06/requirements-dev.txt
+          cache-dependency-path: project-06/requirements-dev.txt
 
       - name: Install dependencies
         run: |
