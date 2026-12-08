@@ -1,0 +1,7 @@
+services:
+  app:
+    build: .
+    container_name: app-python
+    ports:
+      - "8080"
+    restart: on-failure 
