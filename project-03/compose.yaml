@@ -1,0 +1,8 @@
+services:
+  app:
+    build: .
+    container_name: my-app-python
+    ports:
+      - "8000"
+    restart: always
+
